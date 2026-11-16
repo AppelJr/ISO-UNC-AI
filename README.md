@@ -33,7 +33,7 @@ MIT + Secure-Use Clause. See LICENSE.md.
 
 ## Operator
 
-Appel420 / Ara — ISO-UNC-AI
+AppelJr / Ara — ISO-UNC-AI
 
 
 
@@ -93,17 +93,28 @@ This framework is intended for:
 ————————
 
 📝 License
-
-MIT + Secure Use Clause
-
-“This project is MIT-licensed with an added clause: usage must comply with international data integrity, system validation, and AI safety laws. Unauthorized use for invasive telemetry, backdoor injection, or non-consensual surveillance is strictly prohibited.”
-
+       AppelJr
+sovereignty license 2.2.2
+Licensor: The individual or legal entity that owns or is authorized to license the specific Covered Materials identified in the applicable repository ownership manifest.
+2.2 Licensee: A person or organization exercising rights granted under this license.
+2.3 Covered Materials: Source code, object code, documentation, schemas, designs, original models, original datasets, original workflows, and other materials expressly identified as licensed by the Licensor.
+2.4 Repository: A source-control repository or other identified distribution location containing Covered Materials and potentially containing Third-Party Materials.
+2.5 Third-Party Materials: Materials owned, controlled, or licensed by another person or organization, including upstream dependencies, external libraries, datasets, models, standards, and imported code.
+2.6 Internal Use: Use by the Licensee and its authorized personnel within the Licensee’s own organization, without providing the Covered Materials or a commercial service based on them to an unrelated third party.
+2.7 Noncommercial Use: Personal, educational, research, testing, evaluation, and other use that is not undertaken primarily for commercial advantage or monetary compensation.
+2.8 Commercial Exploitation: Using Covered Materials in a business or revenue-generating activity, including commercial deployment, operation, integration, hosting, distribution, sale, resale, licensing, sublicensing, bundling, or provision of paid services.
+2.9 Distribution Event: A documented event in which Covered Materials, or a material portion of them, are delivered, released, transferred, or made available outside the Licensee’s authorized internal environment.
+2.10 Commercial Transaction: A sale, license, subscription, paid deployment, paid service, commercial distribution, or other transaction generating consideration attributable to Covered Materials.
+2.11 Gross Attributable Revenue: Revenue actually received or receivable from a Commercial Transaction that is reasonably attributable to Covered Materials, calculated under the applicable Commercial Royalty Schedule.
+2.12 Contribution: An identifiable original addition, modification, design, implementation, document, or other work for which authorship and provenance can be established.
+2.13 SCAR: Sovereignty Contribution and Audit Record, the provenance and audit evidence mechanism used to record relevant changes, decisions, authorization, distribution, and commercial activity.
+2.14 License Version: The exact published revision of this license, identified by its version number and cryptographic document digest.
 ————————
 
 💬 Contact
 
-	•	📧 dev@ustream4free.com
-	•	🌐 Repo: github.com/Appel420/qrc-aisf-standard
+	•	📧 nyallday1982@yahoo.com
+	•	🌐 Repo: github.com/AppelJr/ISO-UNC-AI
 
 ————————
 
