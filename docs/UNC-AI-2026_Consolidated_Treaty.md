@@ -183,6 +183,32 @@ Scoring shall use defined sampling, confidence, severity, and evidence-quality r
 9. Autonomous weapons systems, subject to applicable international humanitarian law.
 10. Financial-services creditworthiness and risk assessment.
 
+## Article 11 — Entry into force
+
+1. This Convention shall enter into force ninety days after the deposit of the thirtieth instrument of ratification, acceptance, approval, or accession, provided that the depositary has accepted the function and the final treaty specifies this threshold.
+2. For each State consenting to be bound after entry into force, the Convention shall enter into force for that State thirty days after deposit of its instrument, unless the final treaty provides otherwise.
+3. These thresholds are negotiating options only until adopted in a final instrument.
+
+## Article 12 — Amendments and technical annexes
+
+1. Any State Party may propose an amendment by written notification to the depositary or secretariat designated by the final treaty.
+2. The Conference of States Parties shall determine the procedure for consideration and adoption. A two-thirds majority may be used if agreed in the final text.
+3. An amendment shall enter into force only in accordance with the acceptance threshold and procedure specified in the final treaty.
+4. Technical annexes may be updated by the Conference of States Parties under a defined procedure. An annex update shall not expand substantive obligations, enforcement powers, or rights limitations without the consent required for a treaty amendment.
+
+## Article 13 — Reservations
+
+1. The final Convention shall specify whether reservations are permitted and the procedure for their formulation and objection.
+2. No reservation may be permitted where it is incompatible with the object and purpose of the Convention, subject to the applicable law of treaties.
+3. Reservations, objections, and withdrawals of reservations shall be notified and made publicly available by the agreed depositary.
+
+## Article 14 — Withdrawal
+
+1. A State Party may withdraw by written notification to the depositary, with effect twelve months after receipt unless the final treaty specifies another period.
+2. Withdrawal shall not affect obligations or liabilities accrued before its effective date.
+3. Ongoing investigations, lawful evidence-preservation duties, and cooperation obligations shall continue only to the extent required by the Convention, another applicable agreement, or domestic law.
+4. Any transitional treatment of certificates issued before withdrawal must be specified in the final treaty and domestic implementing law; this draft does not confer automatic post-withdrawal international recognition.
+
 # Final provisions — Drafting options for negotiation
 
 1. **Entry into force:** States may select a threshold such as thirty instruments of ratification, acceptance, approval, or accession, followed by a specified period. The threshold is a negotiating proposal, not an existing fact.
