@@ -72,6 +72,6 @@ The final text must be reconciled with each State's applicable human-rights obli
 - UN Charter Article 63 practice: https://legal.un.org/repertory/art63.shtml
 - UN Treaty Collection glossary: https://treaties.un.org/Pages/Overview.aspx?path=overview/glossary/page1_en.xml
 - UN Treaty Handbook: https://treaties.un.org/doc/source/publications/treatyhandbook/TreatyHandbookEng.pdf
-- ICJ, basis of jurisdiction: https://www.icj-cij.org/basis-of-jurisdiction
+- ICJ, basis of jurisdiction: https://api.icj-cij.org/sites/default/files/documents/handbook-of-the-court-en.pdf
 
 These references explain existing procedures; they do not establish UNC-AI-2026 or UN-AIOEA.
