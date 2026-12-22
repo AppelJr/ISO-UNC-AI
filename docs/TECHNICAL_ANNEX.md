@@ -72,9 +72,9 @@ Never include prompts, completions, secrets, access tokens, private keys, or unn
 The protocol shall assign one algorithm to each function:
 
 - **Digest:** SHA3-512 and/or BLAKE3 as specified by profile. The verifier must identify the exact implementation and canonical input bytes.
-- **Digital signature:** ML-DSA (FIPS 204) as the primary PQC profile; SLH-DSA (FIPS 205) as a hash-based alternative profile. Parameter sets and signature context must be explicit.
+- **Digital signature:** ML-DSA-87 (FIPS 204) as the primary Sovereignty PQC signature profile; SLH-DSA (FIPS 205) as a secondary hash-based profile. Parameter sets and signature context must be explicit.
 - **Key establishment:** ML-KEM (FIPS 203), with a specified parameter set, such as ML-KEM-768.
-- **Classical companion:** Ed25519 may provide a companion signature during a defined hybrid transition; it is not PQC.
+- **Classical companion:** Ed25519 is the classical companion signature in the hybrid Sovereignty profile; it is not PQC.
 - **Authenticated encryption:** AES-256-GCM or ChaCha20-Poly1305.
 - **Password-derived keys:** Argon2id only where a password is the source secret.
 
