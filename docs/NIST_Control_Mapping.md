@@ -1,8 +1,10 @@
-# NIST SP 800-53 / 800-207 CONTROL MAPPING
-## UNC-AI-2026 to NIST Cybersecurity Framework
+> **Status correction (2026-12-22):** This is a proposed project document, not an official UN publication or an adopted treaty instrument. UN-AIOEA is a proposed institutional model and is not established by this repository. No UN certification, legal authority, or enforcement power is claimed. Scoring and mappings are illustrative until a valid legal instrument, competent authority, and independent assessment scheme exist. Mandatory rights, safety, authorization, and evidence-integrity failures must not be offset by aggregate points.
+
+# PROPOSED NIST SP 800-53 / 800-207 CONTROL MAPPING
+## Draft mapping from proposed UNC-AI-2026 provisions to NIST frameworks
 
 **Version:** 1.0  
-**Mapping Authority:** UN-AIOEA Technical Standards Division  
+**Mapping Authority:** Project-maintained draft; no UN-AIOEA authority exists  
 **NIST Standards Referenced:**
 - NIST SP 800-53 Rev. 5 (Security and Privacy Controls)
 - NIST SP 800-207 (Zero Trust Architecture)
@@ -12,7 +14,7 @@
 
 ## EXECUTIVE SUMMARY
 
-This document provides a comprehensive mapping between UNC-AI-2026 requirements and NIST cybersecurity controls, enabling:
+This document provides a preliminary mapping between proposed UNC-AI-2026 provisions and NIST cybersecurity controls. A mapping is not evidence of implementation, effectiveness, legal incorporation, or certification, enabling:
 
 1. **Unified Compliance:** Organizations can satisfy both treaty and NIST obligations simultaneously
 2. **Control Reuse:** Existing NIST implementations can be leveraged for UNC-AI-2026 compliance
