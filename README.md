@@ -1,136 +1,47 @@
-[![ISO-UNC-AI Validate](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/validate.yml/badge.svg)](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/validate.yml) [![Python package](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/python-package.yml/badge.svg)](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/python-package.yml) [![Pylint](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/pylint.yml/badge.svg)](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/pylint.yml) [![SCAR — Sovereign Compliance Audit Record](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/SCAR.yml/badge.svg)](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/SCAR.yml) [![Repository Watchdog](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/repository-watchdog.yml/badge.svg)](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/repository-watchdog.yml) [![Node.js CI](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/node.js.yml/badge.svg)](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/node.js.yml) 
 # AI System Validator
 
-ISO-UNC-AI compliant AI system validation suite.
+ISO/UNC-AI governance and evidence-validation research project.
 
-## What It Does
+> **Status notice:** UNC-AI-2026 is a proposed convention draft maintained in this repository. It is not an adopted United Nations treaty, is not in force, and has no verified UN sponsor, UN-AIOEA institution, depositary acceptance, certification authority, or treaty enforcement mechanism. The project name and standards mappings do not imply UN endorsement or legal certification.
 
-Validates AI systems across five modules: core tests, extended tests,
-hardware attestation, threat feed cross-reference, and signature update
-vest. Fail-closed by design — any module failure halts validation.
+## What this repository contains
 
-## Structure
+A developing validation suite and a proposed governance framework covering AI system inventory, risk classification, evidence handling, cryptographic integrity, incident response, and human oversight.
 
-- `sys-validator.py` — Python validation engine
-- `validator.js` — JavaScript client-side checks
-- `log-schema.js` — structured log output schema
-- `SYSTEM_VALIDATOR.md` — compliance flowchart
-- `validator_logic.yaml` — module stack definition
-- `docs/` — extended documentation
-- `templates/` — vendor disclosure and evidence manifest templates
-- `.github/workflows/validate.yml` — CI validation workflow
+The validator's source, workflows, documentation, and evidence must be assessed independently. A workflow badge or source file is not proof that a control is effective or that an external certification has been granted.
 
-## Compliance
+## Project status
 
-- ISO/IEC 27037 (Evidence Handling)
-- IEC 61508 (Functional Safety)
-- NIST SP 800-53 PE-10 (Emergency Shutoff)
-- UNC-AI-2026 Optional Protocol III
+- **UNC-AI-2026:** Proposed negotiating draft; see [Consolidated Draft](docs/UNC-AI-2026_Consolidated_Treaty.md).
+- **Legal authority:** Existing UN and international-law procedures are distinguished from proposed institutions in [Legal Basis](docs/LEGAL_BASIS.md).
+- **Technical design:** See [Technical Annex](docs/TECHNICAL_ANNEX.md).
+- **Implementation:** See [Implementation Roadmap](docs/IMPLEMENTATION_ROADMAP.md).
+- **State engagement:** See [State Adoption Roadmap](docs/STATE_ADOPTION_ROADMAP.md).
+- **Evidence:** See [Evidence Register](docs/EVIDENCE_REGISTER.md) and the SCAR genesis receipt in [evidence/scar/000001.json](evidence/scar/000001.json).
 
-## License
+## Validator components
 
-MIT + Secure-Use Clause. See LICENSE.md.
+- `sys-validator.py` — Python validation engine.
+- `validator.js` — JavaScript validation checks.
+- `validator_logic.yaml` — validation module configuration.
+- `tools/offline_tool_dispatcher.py` — bounded offline tool-dispatch component.
+- `.github/workflows/` — automated repository checks.
 
-## Operator
+## Evidence and assurance boundary
 
-AppelJr / Ara — ISO-UNC-AI
+The inspected SCAR verifier uses canonical JSON and SHA-256 record hashes with predecessor links. Its source explicitly limits the verifier's claims: it does not itself establish ML-DSA/PQC signature validity, hardware attestation, remote-feed authenticity, or immutable storage. Those require separately configured trust anchors, verifier backends, and independent evidence.
 
+No ISO, IEC, NIST, IEEE, CSA STAR, FedRAMP, DoD, UN, or other certification is claimed by this README. Compliance status must be supported by the relevant authority's assessment and primary evidence.
 
+## Governance principles
 
-🧠 AI System Validator Compliance Process (Standard Protocol)
+- Human authority and authorization are explicit.
+- Identity, authorization, and provenance remain separate.
+- High-risk decisions require reviewable evidence and meaningful human oversight.
+- Privacy and data minimization apply to logs and audit exports.
+- PASS is reserved for checks actually executed and verified.
+- No repository merge, release, or deployment follows from documentation acceptance alone.
 
-This process outlines the universal threat detection and system compliance validation model used for AI and compute nodes. It is designed for transparent, lawful inspection and broad community auditing.
+## Contributing
 
-————————
-
-🔁 System Validator Flow (Mermaid)
-
-
-flowchart TD
-    A[AI_System Validator<br>Threat_Feed + TPM Evaluation] --> B(Request Compliance Check)
-    B --> C[Core Tests]
-
-    C --> D1[Extended Tests (if applicable)]
-    C --> D2[Hardware Attestation<br>Request Signature<br>Update Verify]
-
-    D2 --> E[Signature Verified]
-    E --> F[AI_System Validator Loop<br>Rechecks Threat Feeds + TPM]
-    F --> A
-
-
-————————
-
-⚙️ Module Components
-
-Component
-Purpose
-Threat_Feed
-Real-time updated list of known threats and compromised hardware/firmware
-TPM_Evaluator
-Trusted Platform Module integrity checks
-Core Tests
-Standardized compliance and security tests across compute environments
-Extended Tests
-Extra checks enabled based on system type, risk profile, or role
-Hardware Attestation
-Encrypted request/response proof of hardware trustworthiness
-Signature Update Vest
-Ensures that validators are updated and verified cryptographically
-
-————————
-
-🔐 Legal & Compliance
-
-This framework is intended for:
-	•	Public AI infrastructure
-	•	Governmental and enterprise oversight
-	•	Open-source compliance initiatives
-	•	Security-first development
-
-✅ All tests are read-only, cryptographically signed, and verifiable.
-❌ No user data is stored or transmitted without explicit authorization.
-
-————————
-
-📝 License
-       AppelJr
-sovereignty license 2.2.2
-Licensor: The individual or legal entity that owns or is authorized to license the specific Covered Materials identified in the applicable repository ownership manifest.
-2.2 Licensee: A person or organization exercising rights granted under this license.
-2.3 Covered Materials: Source code, object code, documentation, schemas, designs, original models, original datasets, original workflows, and other materials expressly identified as licensed by the Licensor.
-2.4 Repository: A source-control repository or other identified distribution location containing Covered Materials and potentially containing Third-Party Materials.
-2.5 Third-Party Materials: Materials owned, controlled, or licensed by another person or organization, including upstream dependencies, external libraries, datasets, models, standards, and imported code.
-2.6 Internal Use: Use by the Licensee and its authorized personnel within the Licensee’s own organization, without providing the Covered Materials or a commercial service based on them to an unrelated third party.
-2.7 Noncommercial Use: Personal, educational, research, testing, evaluation, and other use that is not undertaken primarily for commercial advantage or monetary compensation.
-2.8 Commercial Exploitation: Using Covered Materials in a business or revenue-generating activity, including commercial deployment, operation, integration, hosting, distribution, sale, resale, licensing, sublicensing, bundling, or provision of paid services.
-2.9 Distribution Event: A documented event in which Covered Materials, or a material portion of them, are delivered, released, transferred, or made available outside the Licensee’s authorized internal environment.
-2.10 Commercial Transaction: A sale, license, subscription, paid deployment, paid service, commercial distribution, or other transaction generating consideration attributable to Covered Materials.
-2.11 Gross Attributable Revenue: Revenue actually received or receivable from a Commercial Transaction that is reasonably attributable to Covered Materials, calculated under the applicable Commercial Royalty Schedule.
-2.12 Contribution: An identifiable original addition, modification, design, implementation, document, or other work for which authorship and provenance can be established.
-2.13 SCAR: Sovereignty Contribution and Audit Record, the provenance and audit evidence mechanism used to record relevant changes, decisions, authorization, distribution, and commercial activity.
-2.14 License Version: The exact published revision of this license, identified by its version number and cryptographic document digest.
-————————
-
-💬 Contact
-
-	•	📧 nyallday1982@yahoo.com
-	•	🌐 Repo: github.com/AppelJr/ISO-UNC-AI
-
-————————
-
-🔄 Contribution
-
-This system is modular. Please submit PRs for:
-	•	🔍 Updated test vectors
-	•	🛡️ New compliance logic
-	•	☣️ Verified threat feeds
-	•	🔐 Secure signature patches
-
-————————
-
-🚧 Work In Progress
-
-This is a living document and protocol.
-Contributions, audits, and corrections are not only welcome — they’re required.
-
-————————
+Proposals should include the exact requirement, source revision, implementation scope, tests, expected and actual results, evidence references, limitations, and authorization boundary. Do not represent proposed treaty language as an existing legal obligation.
