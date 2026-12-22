@@ -1,9 +1,11 @@
-# ISO/IEC-UN AI SYSTEM AUDIT CHECKLIST
-## UNC-AI-2026 Compliance Inspection Protocol
+> **Status correction (2026-12-22):** This is a proposed project document, not an official UN publication or an adopted treaty instrument. UN-AIOEA is a proposed institutional model and is not established by this repository. No UN certification, legal authority, or enforcement power is claimed. Scoring and mappings are illustrative until a valid legal instrument, competent authority, and independent assessment scheme exist. Mandatory rights, safety, authorization, and evidence-integrity failures must not be offset by aggregate points.
+
+# PROPOSED AI GOVERNANCE SYSTEM AUDIT CHECKLIST
+## Draft Assessment Template for UNC-AI-2026
 
 **Version:** 1.0  
-**Effective Date:** [Date]  
-**Authority:** UN AI Oversight & Enforcement Authority (UN-AIOEA)  
+**Effective Date:** Not applicable until adopted by a competent authority  
+**Authority:** No UN authority established; use only under a competent adopting authority  
 **Applicable Standard:** UNC-AI-2026, ISO/IEC 42001, ISO/IEC 23894
 
 ---
