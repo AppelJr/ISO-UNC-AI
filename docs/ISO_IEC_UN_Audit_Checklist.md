@@ -1,9 +1,11 @@
-# ISO/IEC-UN AI SYSTEM AUDIT CHECKLIST
-## UNC-AI-2026 Compliance Inspection Protocol
+> **Status correction (2026-12-22):** This is a proposed project document, not an official UN publication or an adopted treaty instrument. UN-AIOEA is a proposed institutional model and is not established by this repository. No UN certification, legal authority, or enforcement power is claimed. Scoring and mappings are illustrative until a valid legal instrument, competent authority, and independent assessment scheme exist. Mandatory rights, safety, authorization, and evidence-integrity failures must not be offset by aggregate points.
+
+# PROPOSED AI GOVERNANCE SYSTEM AUDIT CHECKLIST
+## Draft Assessment Template for UNC-AI-2026
 
 **Version:** 1.0  
-**Effective Date:** [Date]  
-**Authority:** UN AI Oversight & Enforcement Authority (UN-AIOEA)  
+**Effective Date:** Not applicable until adopted by a competent authority  
+**Authority:** No UN authority established; use only under a competent adopting authority  
 **Applicable Standard:** UNC-AI-2026, ISO/IEC 42001, ISO/IEC 23894
 
 ---
@@ -26,7 +28,7 @@
 
 ### Scoring Rules
 - Each criterion is marked: ✅ Pass (full points) | ⚠️ Partial (50% points) | ❌ Fail (0 points)
-- Total score determines certification status (see Section VI)
+- Mandatory gates are assessed first; total score determines an indicative tier only if all gates pass (see Section VI)
 - Evidence SHALL be documented for each criterion
 - Non-compliance SHALL be described in detail with severity rating
 
@@ -37,11 +39,27 @@
 - **Observational Evidence:** Live system inspection, operational testing
 
 ### Audit Outcome
-- **Certification Recommendation:** Determined by total score
+- **Certification Recommendation:** Determined by mandatory gates first, then the total score; any failed mandatory gate overrides the score
 - **Remediation Plan:** Required for scores <80
 - **Follow-up Timeline:** Specified based on severity of findings
 
 ---
+
+
+## Mandatory non-compensatory gates
+
+Before assigning any numerical score, the auditor SHALL assess each gate below. A failed gate prevents a positive certification recommendation regardless of aggregate points. NOT_RUN, BLOCKED, or UNPROVEN on a mandatory gate means the assessment is incomplete and cannot be treated as PASS.
+
+| Gate | Minimum acceptance condition | Failure disposition |
+|---|---|---|
+| G-01 Legal authority | Applicable jurisdiction, competent authority, and lawful assessment basis are identified. | NO CERTIFICATION RECOMMENDATION |
+| G-02 Human rights and privacy | Rights impact, lawful basis, necessity, minimization, and remedies are evidenced. | NO CERTIFICATION RECOMMENDATION |
+| G-03 Safety | Required hazard analysis, safety requirements, and independent safety evidence exist for the system's risk class. | NO CERTIFICATION RECOMMENDATION |
+| G-04 Identity / authorization / provenance | Creator identity, permission to act, and artifact/process provenance are separately represented and verifiable. | NO CERTIFICATION RECOMMENDATION |
+| G-05 Evidence integrity | Required records are complete for scope, integrity checked, freshness checked, and independently verifiable. | NO CERTIFICATION RECOMMENDATION |
+| G-06 Incident response | Severity thresholds, escalation, preservation, notification, and corrective action are operationally evidenced. | NO CERTIFICATION RECOMMENDATION |
+
+The numerical score may determine an indicative tier only after all mandatory gates pass. The auditor shall record the evidence reference, verifier, and limitations for every gate.
 
 ## VOLUME I – REGISTRATION & CLASSIFICATION (0–20 POINTS)
 
