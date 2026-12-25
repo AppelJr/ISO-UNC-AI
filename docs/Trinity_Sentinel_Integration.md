@@ -217,6 +217,7 @@ class TruthProbe:
                 ser.close()
                 print("[YUVA-9V] Kill signal sent via Serial")
 
+```
 
 ### Execution and validation boundary
 
