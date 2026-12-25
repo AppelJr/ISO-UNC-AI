@@ -1,5 +1,7 @@
-# MODEL NATIONAL AI GOVERNANCE LAW
-## Direct Domestic Transposition of UNC-AI-2026
+> **Status correction (2026-12-22):** This is a proposed project document, not an official UN publication or an adopted treaty instrument. UN-AIOEA is a proposed institutional model and is not established by this repository. No UN certification, legal authority, or enforcement power is claimed. Scoring and mappings are illustrative until a valid legal instrument, competent authority, and independent assessment scheme exist. Mandatory rights, safety, authorization, and evidence-integrity failures must not be offset by aggregate points.
+
+# MODEL NATIONAL AI GOVERNANCE BILL — DRAFT TEMPLATE
+## Jurisdiction-Specific Legislative Proposal; Requires Enactment
 
 **Legislative Template for National Implementation**
 
@@ -7,7 +9,7 @@
 
 ## PREAMBLE
 
-An Act to implement the United Nations Convention on Artificial Intelligence Governance and Oversight (UNC-AI-2026), establish national AI oversight mechanisms, and ensure compliance with international standards for AI system transparency, accountability, and human rights protection.
+An Act, enacted under the constitutional authority of [State], to establish national AI governance and oversight mechanisms, informed by the proposed UNC-AI-2026 framework and applicable international obligations. This model text has no legal force unless adopted through the State's legislative process.
 
 ---
 
@@ -15,7 +17,7 @@ An Act to implement the United Nations Convention on Artificial Intelligence Gov
 
 ### Section 1 – Legal Authority and Purpose
 
-1. **Authority:** This Act implements UNC-AI-2026, NIST AI Risk Management Framework, and IEEE 7000-series standards as binding national law.
+1. **Authority:** This Act derives its force from [constitutional provision and legislative enactment]. Technical frameworks become legally binding only to the extent expressly incorporated by this Act or valid regulations.
 
 2. **Purpose:** To establish:
    - Comprehensive AI system oversight
@@ -30,7 +32,7 @@ An Act to implement the United Nations Convention on Artificial Intelligence Gov
 
 For the purposes of this Act, terms shall have the meanings assigned in UNC-AI-2026 Article 1, and additionally:
 
-1. **"National AI Oversight Authority (NAIOA)"** means the authority established under Section 10 of this Act.
+1. **"National AI Oversight Authority (NAIOA)"** means the authority established under Section 11 of this Act.
 
 2. **"Operator"** means any natural or legal person that deploys, uses, or benefits from an AI system within national jurisdiction.
 
@@ -69,11 +71,11 @@ All operators of AI systems SHALL implement:
 2. **Q-RAC Immutable Logging:**
    - Cryptographically secured audit trails
    - Tamper-evident mechanisms
-   - Minimum 7-year retention
+   - Retention periods proportionate to documented purpose, necessity, and applicable law
    - Compliance with UNC-AI-2026 Article 2
 
 3. **Data Recording Requirements:**
-   - Input-output pairs with timestamps
+   - Opaque input/output references and required metadata; content only where necessary and lawful
    - Decision confidence scores
    - Human override events
    - Model versions and parameters
@@ -85,9 +87,9 @@ All operators of AI systems SHALL implement:
 
 1. **Mandatory Standards:** All Q-RAC implementations SHALL use:
    - SHA3-512 or BLAKE3 for hashing
-   - Argon2id for key derivation
-   - ChaCha20-Poly1305 or AES-256-GCM for encryption
-   - Dilithium, Falcon, or SPHINCS+ for digital signatures
+   - Argon2id for password-based key derivation only
+   - ChaCha20-Poly1305 or AES-256-GCM for authenticated encryption\n   - ML-KEM (FIPS 203) for post-quantum key establishment, where required
+   - ML-DSA (FIPS 204) and/or SLH-DSA (FIPS 205) for post-quantum digital signatures
 
 2. **Post-Quantum Readiness:** Systems SHALL maintain algorithm agility to support cryptographic updates.
 

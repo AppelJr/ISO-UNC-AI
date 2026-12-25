@@ -1,45 +1,49 @@
-[![ISO-UNC-AI Validate](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/validate.yml/badge.svg)](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/validate.yml) [![Python package](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/python-package.yml/badge.svg)](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/python-package.yml) [![Pylint](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/pylint.yml/badge.svg)](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/pylint.yml) [![SCAR — Sovereign Compliance Audit Record](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/SCAR.yml/badge.svg)](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/SCAR.yml) [![Repository Watchdog](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/repository-watchdog.yml/badge.svg)](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/repository-watchdog.yml) [![Node.js CI](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/node.js.yml/badge.svg)](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/node.js.yml) 
+
 # AI System Validator
 
-ISO-UNC-AI compliant AI system validation suite.
+ISO/UNC-AI governance and evidence-validation research project.
 
-## What It Does
+> **Status notice:** UNC-AI-2026 is a proposed convention draft maintained in this repository. It is not an adopted United Nations treaty, is not in force, and has no verified UN sponsor, UN-AIOEA institution, depositary acceptance, certification authority, or treaty enforcement mechanism. The project name and standards mappings do not imply UN endorsement or legal certification.
 
-Validates AI systems across five modules: core tests, extended tests,
-hardware attestation, threat feed cross-reference, and signature update
-vest. Fail-closed by design — any module failure halts validation.
+## What this repository contains
 
-## Structure
+A developing validation suite and a proposed governance framework covering AI system inventory, risk classification, evidence handling, cryptographic integrity, incident response, and human oversight.
 
-- `sys-validator.py` — Python validation engine
-- `validator.js` — JavaScript client-side checks
-- `log-schema.js` — structured log output schema
-- `SYSTEM_VALIDATOR.md` — compliance flowchart
-- `validator_logic.yaml` — module stack definition
-- `docs/` — extended documentation
-- `templates/` — vendor disclosure and evidence manifest templates
-- `.github/workflows/validate.yml` — CI validation workflow
+The validator's source, workflows, documentation, and evidence must be assessed independently. A workflow badge or source file is not proof that a control is effective or that an external certification has been granted.
 
-## Compliance
+## Project status
 
-- ISO/IEC 27037 (Evidence Handling)
-- IEC 61508 (Functional Safety)
-- NIST SP 800-53 PE-10 (Emergency Shutoff)
-- UNC-AI-2026 Optional Protocol III
+- **UNC-AI-2026:** Proposed negotiating draft; see [Consolidated Draft](docs/UNC-AI-2026_Consolidated_Treaty.md).
+- **Legal authority:** Existing UN and international-law procedures are distinguished from proposed institutions in [Legal Basis](docs/LEGAL_BASIS.md).
+- **Technical design:** See [Technical Annex](docs/TECHNICAL_ANNEX.md).
+- **Implementation:** See [Implementation Roadmap](docs/IMPLEMENTATION_ROADMAP.md).
+- **State engagement:** See [State Adoption Roadmap](docs/STATE_ADOPTION_ROADMAP.md).
+- **Evidence:** See [Evidence Register](docs/EVIDENCE_REGISTER.md) and the SCAR genesis receipt in [evidence/scar/000001.json](evidence/scar/000001.json).
 
-## License
+## Validator components
 
-MIT + Secure-Use Clause. See LICENSE.md.
+- `sys-validator.py` — Python validation engine.
+- `validator.js` — JavaScript validation checks.
+- `validator_logic.yaml` — validation module configuration.
+- `tools/offline_tool_dispatcher.py` — bounded offline tool-dispatch component.
+- `.github/workflows/` — automated repository checks.
 
-## Operator
+## Evidence and assurance boundary
 
-AppelJr / Ara — ISO-UNC-AI
+The inspected SCAR verifier uses canonical JSON and SHA-256 record hashes with predecessor links. Its source explicitly limits the verifier's claims: it does not itself establish ML-DSA/PQC signature validity, hardware attestation, remote-feed authenticity, or immutable storage. Those require separately configured trust anchors, verifier backends, and independent evidence.
 
+No ISO, IEC, NIST, IEEE, CSA STAR, FedRAMP, DoD, UN, or other certification is claimed by this README. Compliance status must be supported by the relevant authority's assessment and primary evidence.
 
+## Governance principles
 
-🧠 AI System Validator Compliance Process (Standard Protocol)
+- Human authority and authorization are explicit.
+- Identity, authorization, and provenance remain separate.
+- High-risk decisions require reviewable evidence and meaningful human oversight.
+- Privacy and data minimization apply to logs and audit exports.
+- PASS is reserved for checks actually executed and verified.
+- No repository merge, release, or deployment follows from documentation acceptance alone.
 
-This process outlines the universal threat detection and system compliance validation model used for AI and compute nodes. It is designed for transparent, lawful inspection and broad community auditing.
+## Contributing
 
 ————————
 
@@ -153,3 +157,4 @@ cb85d1540363e30d1fb693a839d0b0995a054ae3abdf5166d79c962107d54633fef1e7b6c79c43f4
 ```
 
 The recovery dump reports `operations.jsonl` as 21 valid JSON records, including the owner-requested shell-recovery event. These device-side signatures and digests establish evidence for the named artifacts only. They do **not** by themselves prove that this repository's runtime emits signed SCAR records, that a remote/Merkle anchor exists, or that the separate recovery delivery archive was completed. Preserve those distinctions in repository-specific implementation and release claims. The device recovery record also reports `commands.history` absent at its configured path and `scarlog.sh` not persisted; those remain open recovery-tooling items.
+Proposals should include the exact requirement, source revision, implementation scope, tests, expected and actual results, evidence references, limitations, and authorization boundary. Do not represent proposed treaty language as an existing legal obligation.
