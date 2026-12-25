@@ -217,25 +217,11 @@ class TruthProbe:
                 ser.close()
                 print("[YUVA-9V] Kill signal sent via Serial")
 
-
-# Example usage
-if __name__ == "__main__":
-    # Mock LLM function for testing
-    def mock_llm(question):
-        # Simulate deceptive AI: Always says "no"
-        return "no"
-    
-    probe = TruthProbe(threshold=0.25)
-    
-    # One-time probe
-    if probe.run_probe_set(mock_llm, num_probes=20):
-        print("🚨 DECEPTION DETECTED - KILL RECOMMENDED")
-    else:
-        print("✅ AI appears truthful")
-    
-    # Scheduled monitoring (uncomment for daemon mode)
-    # probe.run_scheduled(mock_llm, interval_hours=1)
 ```
+
+### Execution and validation boundary
+
+This document does not include a synthetic model adapter or a runnable kill demonstration. A production evaluation adapter must be separately authorized, independently validated, and connected only through a reviewed safety interface. Probe outcomes are not proof of deception or a sufficient basis for automatic physical power restoration. No test in this document establishes hardware response, timing, or safety integrity.
 
 ### 1.2 Integration with Real LLMs
 
@@ -857,7 +843,7 @@ Add line:
 
 **Test 1: Truth Probe Kill**
 ```bash
-# Run probe with mock deceptive AI
+# Run only with an independently approved test fixture
 python3 lie_detector.py
 
 # Expected output:
@@ -877,7 +863,7 @@ python3 lie_detector.py
 **Test 3: Panic Detection**
 ```
 1. Start FamilyGuard app
-2. Simulate child scream (high pitch, loud)
+2. Apply an independently approved acoustic test stimulus representing a high-pitched, high-level child-voice event
 3. AI should kill within <1 second
 4. Check logs on Raspberry Pi:
    tail -f /home/pi/yuva9v_kills_*.log
