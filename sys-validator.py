@@ -140,12 +140,14 @@ def _validate_module_payload(module: str, payload: dict[str, Any]) -> None:
             raise ValidationError("hardware_attestation: quote_digest required")
         if not payload.get("device_id_digest"):
             raise ValidationError("hardware_attestation: device_id_digest required")
+        # Signed quote/device digests are claims; this validator does not verify a TPM/TEE quote.
 
     if module == "threat_feed":
         if not payload.get("feed_id") or not payload.get("feed_digest"):
             raise ValidationError("threat_feed: feed_id and feed_digest required")
         if payload.get("source_verified") is not True:
             raise ValidationError("threat_feed: source_verified=true required")
+        # Feed origin, transport signature, freshness, and revocation are not checked here.
         if payload.get("target_clear") is not True:
             raise ValidationError("threat_feed: target_clear=true required")
 
@@ -154,6 +156,7 @@ def _validate_module_payload(module: str, payload: dict[str, Any]) -> None:
             raise ValidationError("signature_update_vest: signature_fresh=true required")
         if not payload.get("manifest_digest"):
             raise ValidationError("signature_update_vest: manifest_digest required")
+        # No updater, release signature, or deployment state is inspected.
 
 
 def validate_bundle(bundle: dict[str, Any], trusted_keys: dict[str, str] | None = None) -> dict[str, Any]:
@@ -185,14 +188,27 @@ def validate_bundle(bundle: dict[str, Any], trusted_keys: dict[str, str] | None 
 
     ordered_ids = [by_module[module]["id"] for module in MODULES]
     chain_digest = hashlib.sha256("|".join(ordered_ids).encode()).hexdigest()
-    modules = {module: "pass" for module in MODULES}
+    claim_only = {"hardware_attestation", "threat_feed", "signature_update_vest"}
+    modules = {
+        module: ("signed_claim_only" if module in claim_only else "evidence_signature_verified")
+        for module in MODULES
+    }
     return {
         "timestamp": _utc_now().isoformat(),
         "run_id": str(uuid.uuid4()),
         "operator": bundle.get("operator", "unspecified"),
         "system_under_test": target,
         "modules": modules,
-        "result": "validated",
+        "result": "evidence_bundle_validated_with_claims_unverified",
+        "verification_scope": {
+            "ed25519_evidence_signatures": "verified",
+            "payload_hashes": "verified_sha256",
+            "hardware_quotes": "not_verified",
+            "threat_feed_origin": "not_verified",
+            "signature_update_deployment": "not_verified",
+            "scar_durability_or_immutability": "not_verified",
+            "pqc_signatures": "not_verified",
+        },
         "evidence_hash": _sha256(evidence),
         "evidence_chain_digest": chain_digest,
         "artifacts": [record["id"] for record in evidence],
