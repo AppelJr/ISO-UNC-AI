@@ -863,7 +863,7 @@ python3 lie_detector.py
 **Test 3: Panic Detection**
 ```
 1. Start FamilyGuard app
-2. Simulate child scream (high pitch, loud)
+2. Apply an independently approved acoustic test stimulus representing a high-pitched, high-level child-voice event
 3. AI should kill within <1 second
 4. Check logs on Raspberry Pi:
    tail -f /home/pi/yuva9v_kills_*.log
