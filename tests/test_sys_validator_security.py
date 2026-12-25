@@ -91,8 +91,12 @@ def test_bundle_cannot_supply_its_own_trust_root():
 
 def test_valid_bundle_is_accepted():
     report = _validate(_make_bundle())
-    assert report["result"] == "validated"
-    assert list(report["modules"]) == list(MODULES)
+    assert report["result"] == "evidence_bundle_validated_with_claims_unverified"
+    assert report["modules"]["core_tests"] == "evidence_signature_verified"
+    assert report["modules"]["hardware_attestation"] == "signed_claim_only"
+    assert report["modules"]["threat_feed"] == "signed_claim_only"
+    assert report["verification_scope"]["hardware_quotes"] == "not_verified"
+    assert report["verification_scope"]["pqc_signatures"] == "not_verified"
     assert len(report["evidence_chain_digest"]) == 64
 
 
