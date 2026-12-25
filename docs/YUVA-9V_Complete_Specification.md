@@ -507,7 +507,7 @@ Every ninety-second wait is a reminder that some doors should be heavy.
 
 The AI can learn to lie, but it cannot learn to crimp.  
 The AI can find exploits, but it cannot find the key under three separate pillows.  
-The AI can simulate panic, but it cannot simulate the sound of a seal snapping in human hands.
+Audio classification cannot establish the physical seal state; seal integrity requires an independently validated physical sensor and inspection process.
 
 **Physics over policy.**  
 **Copper over code.**  
