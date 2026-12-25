@@ -1,4 +1,5 @@
-
+[![ISO-UNC-AI/Validate.yml](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/validate.yml/badge.svg)](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/validate.yml)
+ [![Node.js CI](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/node.js.yml/badge.svg)](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/node.js.yml) [![Repository Watchdog](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/repository-watchdog.yml/badge.svg)](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/repository-watchdog.yml) [![SCAR — Sovereign Compliance Audit Record](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/SCAR.yml/badge.svg)](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/SCAR.yml) [![Pylint](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/pylint.yml/badge.svg)](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/pylint.yml) [![Python package](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/python-package.yml/badge.svg)](https://github.com/AppelJr/ISO-UNC-AI/actions/workflows/python-package.yml) 
 # AI System Validator
 
 ISO/UNC-AI governance and evidence-validation research project.
