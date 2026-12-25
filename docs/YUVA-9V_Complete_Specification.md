@@ -95,7 +95,7 @@ Alternative: Direct Hardware Integration
 **Installation:**
 1. Configure FamilyGuard with YUVA-9V IP address (local network only)
 2. OR: Wire 3.5mm audio output to YUVA-9V analog trigger input
-3. Test kill sequence: Simulate 20dB spike → verify <1 second shutdown
+3. A qualified laboratory must apply a calibrated acoustic test stimulus corresponding to the specified 20 dB change and independently measure the system response; this document does not establish a safe test procedure or acceptance result.
 4. Document in chain-of-custody log
 
 ---
