@@ -77,7 +77,7 @@ This implementation package provides everything needed to operationalize the Uni
 - Legal basis for domestic AI enforcement
 
 **Customization Points:**
-- [Relevant Minister/Authority] placeholders
+- Jurisdiction-specific authority and office names must be supplied by the adopting jurisdiction before use.
 - National security exemptions
 - Fine amounts (adjustable to local currency/GDP)
 - High-risk AI category additions (Annex B)
