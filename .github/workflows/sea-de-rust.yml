@@ -1,0 +1,33 @@
+name: SEA-DE Rust contracts
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "sea-de/**"
+      - "docs/SEA-DE-ISH-DEVICE-EDITION.md"
+      - ".github/workflows/sea-de-rust.yml"
+  push:
+    branches: [main]
+    paths:
+      - "sea-de/**"
+      - "docs/SEA-DE-ISH-DEVICE-EDITION.md"
+      - ".github/workflows/sea-de-rust.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  rust-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install stable Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+          rustup default stable
+      - name: Clippy
+        run: cargo clippy --manifest-path sea-de/Cargo.toml --all-targets
+      - name: Contract tests
+        run: cargo test --manifest-path sea-de/Cargo.toml --all-targets

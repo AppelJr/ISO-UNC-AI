@@ -159,3 +159,12 @@ cb85d1540363e30d1fb693a839d0b0995a054ae3abdf5166d79c962107d54633fef1e7b6c79c43f4
 
 The recovery dump reports `operations.jsonl` as 21 valid JSON records, including the owner-requested shell-recovery event. These device-side signatures and digests establish evidence for the named artifacts only. They do **not** by themselves prove that this repository's runtime emits signed SCAR records, that a remote/Merkle anchor exists, or that the separate recovery delivery archive was completed. Preserve those distinctions in repository-specific implementation and release claims. The device recovery record also reports `commands.history` absent at its configured path and `scarlog.sh` not persisted; those remain open recovery-tooling items.
 Proposals should include the exact requirement, source revision, implementation scope, tests, expected and actual results, evidence references, limitations, and authorization boundary. Do not represent proposed treaty language as an existing legal obligation.
+
+
+## SEA-DE — iSH Device Edition
+
+The initial SEA-DE Rust foundation is in [sea-de/](sea-de/), with the device contract in [docs/SEA-DE-ISH-DEVICE-EDITION.md](docs/SEA-DE-ISH-DEVICE-EDITION.md). It is scoped to a supervisor-managed direct child inside iSH. The operator can enter `quarantine` to terminate that child; later starts for the subject are denied by a separate validator executable after it verifies the BLAKE3 SCAR chain.
+
+This is not device-wide iOS control, hostile same-UID process isolation, provider shutdown, or a global kill switch. The executable accepts only the `personal_owner` access domain. Organization/protected-infrastructure authority, Keycloak integration, recovery/unquarantine, TPM/Secure Enclave attestation, and global shutdown are not implemented. Local authorization is explicitly recorded as unverified operator assertion. Unknown memory/network/file-change observations are recorded as null, not falsely asserted as false. SCAR uses append, writer exclusion, file and directory `sync_all`; this is not WORM or rollback-proof storage.
+
+The four access domains are scope labels, not authority grants. Regulatory profiles constrain policy and never confer authority. Existing Sovereignty-AI-Gate, Sovereignty One Core, Risk Engine, SCAR, and human-owner boundaries remain authoritative. See the SEA-DE contract for exact limitations and test scope.
