@@ -25,7 +25,7 @@ SCAR records use BLAKE3 and predecessor chaining. Appends use an exclusive write
 ## Fail-closed boundaries
 
 - Keycloak is not configured or connected. Local authorization is explicitly recorded as unverified operator assertion. No remote or protected-infrastructure authority is exposed.
-- TPM/Secure Enclave attestation is unsupported in iSH and is not simulated.
+- TPM/Secure Enclave attestation is UNSUPPORTED in iSH; this release emits no hardware-attestation evidence.
 - No global or federation shutdown operation exists.
 - Only a direct child process launched by this supervisor is controlled. Descendant process groups and unrelated processes are not claimed as contained.
 - Quarantine does not power off a device or stop certified life-safety systems.
