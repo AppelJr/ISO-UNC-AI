@@ -133,7 +133,7 @@ WITNESS: _________________________ DATE: _________
 - Full specification:
 - Training 
 - UN-AIOEA registry: 
-https://github.com/AppelJr/ISO-UNC-AI/docs/YUVA-9V_Reference_Card.md
+https://github.com/AppelJr/ISO-UNC-AI/blob/main/docs/YUVA-9V_Reference_Card.md
 
 **Placement:** Bottom corner of Side B
 
