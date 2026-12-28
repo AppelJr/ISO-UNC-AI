@@ -28,7 +28,7 @@ jobs:
           python -m pip install -e .
 
       - name: Python compile check
-        run: python -m compileall -q agip_core scripts tools tests sys-validator.py
+        run: python -m compileall -q agip_core penguin49 scripts tools tests sys-validator.py
 
       - name: Run full Python test suite
         run: python -m pytest -q tests
