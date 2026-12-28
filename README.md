@@ -168,3 +168,17 @@ The initial SEA-DE Rust foundation is in [sea-de/](sea-de/), with the device con
 This is not device-wide iOS control, hostile same-UID process isolation, provider shutdown, or a global kill switch. The executable accepts only the `personal_owner` access domain. Organization/protected-infrastructure authority, Keycloak integration, recovery/unquarantine, TPM/Secure Enclave attestation, and global shutdown are not implemented. Local authorization is explicitly recorded as unverified operator assertion. Unknown memory/network/file-change observations are recorded as null, not falsely asserted as false. SCAR uses append, writer exclusion, file and directory `sync_all`; this is not WORM or rollback-proof storage.
 
 The four access domains are scope labels, not authority grants. Regulatory profiles constrain policy and never confer authority. Existing Sovereignty-AI-Gate, Sovereignty One Core, Risk Engine, SCAR, and human-owner boundaries remain authoritative. See the SEA-DE contract for exact limitations and test scope.
+
+
+## PENGUIN-49 package — 2026-12-28
+
+The PENGUIN-49 v1.0.0 implementation is maintained as application code rather than inside `docs/`:
+
+- Python package: `penguin49/`; install with `python -m pip install -e .`.
+- Python tests: `tests/test_penguin49.py`.
+- Rust crate: `rust/penguin49-ledger/`.
+- User-facing package instructions: [PENGUIN-49 documentation](docs/README.md).
+
+The package-placement correction moved the Python sources, tests, and Rust crate into their respective source locations, removed all six tracked `docs/*.cpython-313.pyc` artifacts, and added repository ignore rules for Python bytecode and local build artifacts. The historical source-drop commit remains in Git history.
+
+**Verification status for commit `7d8c498303ccd7d31d3e21dae7806fee5868b8be`:** repository tree update confirmed on `main`; automated tests and runtime execution are pending the resulting GitHub Actions runs. This README does not claim a Python or Rust runtime PASS.
