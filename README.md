@@ -31,7 +31,7 @@ The validator's source, workflows, documentation, and evidence must be assessed 
 
 ## Evidence and assurance boundary
 
-The inspected SCAR verifier uses canonical JSON and SHA-256 record hashes with predecessor links. Its source explicitly limits the verifier's claims: it does not itself establish ML-DSA/PQC signature validity, hardware attestation, remote-feed authenticity, or immutable storage. Those require separately configured trust anchors, verifier backends, and independent evidence.
+The inspected SCAR verifier predates the accepted BLAKE3 application-chain policy and is not conformant with the current Sovereignty hash boundary. Do not use that legacy verifier for new application-ledger writes or claim BLAKE3 runtime conformance until the implementation has been migrated and independently tested. New application SCAR chains must use the versioned BLAKE3 profile. The verifier also does not itself establish ML-DSA/PQC signature validity, hardware attestation, remote-feed authenticity, or immutable storage. Those require separately configured trust anchors, verifier backends, and independent evidence.
 
 No ISO, IEC, NIST, IEEE, CSA STAR, FedRAMP, DoD, UN, or other certification is claimed by this README. Compliance status must be supported by the relevant authority's assessment and primary evidence.
 
@@ -144,6 +144,8 @@ Contributions, audits, and corrections are not only welcome — they’re requir
 ## Device SCAR Evidence Update — 2026-12-15
 
 A December 2026 iSH recovery session recorded a device-side Ed25519 evidence chain. The captured terminal evidence includes successful OpenSSH verification of the `scar-event.json` signature for signer `Derek` under namespace `scar`, plus a tamper test that rejected a modified event. The event and attribution receipt signatures were reported verified in the recovery session. The owner reports that final-seal signature verification was also executed earlier in shell history; the supplied final-seal excerpt captures the SHA3-512 digests and final status output, but not the verifier's `Good "scar" signature` line itself.
+
+The following SHA3-512 values are preserved exactly as historical digests of the named final-seal artifacts. They are artifact digests—not SCAR/application-chain hashes, not SHA-256 workflow-file digests, and not replacements for the BLAKE3 application-chain profile. Do not rewrite or relabel them during BLAKE3 chain migration.
 
 Final-seal manifest SHA3-512:
 
