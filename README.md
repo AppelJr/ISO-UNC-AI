@@ -184,3 +184,40 @@ The PENGUIN-49 v1.0.0 implementation is maintained as application code rather th
 The package-placement correction moved the Python sources, tests, and Rust crate into their respective source locations, removed all six tracked `docs/*.cpython-313.pyc` artifacts, and added repository ignore rules for Python bytecode and local build artifacts. The historical source-drop commit remains in Git history.
 
 **Verification status for commit `7d8c498303ccd7d31d3e21dae7806fee5868b8be`:** repository tree update confirmed on `main`; automated tests and runtime execution are pending the resulting GitHub Actions runs. This README does not claim a Python or Rust runtime PASS.
+
+## Parallel-12 integration
+
+The [local integration contract](integration/sovereignty-pipes/README.md) mirrors the canonical [Genesis company-pipes manifest](https://github.com/AppelJr/Genesis/blob/main/integration/sovereignty-pipes/company-pipes.json). This repository participates as one node in a shared twelve-member dependency graph—not as one dedicated execution pipeline per repository or part of a fixed sixty-pipeline model. Only task-required participants are invoked.
+
+**Local role and current status:** ISO-UNC-AI supplies PENGUIN-49 session-integrity interviewing and evidence recording. PENGUIN-49 is not a truth detector, lie detector, calibration model, or authorization engine.
+
+The registry is a contract, not runtime proof. Production activation remains fail-closed until task-bound authorization, credential isolation, egress policy, runtime tests, and recoverable SCAR evidence are verified.
+
+## SCAR device-signature evidence — 2026-12-29
+
+**Correction: the owner-provided device event is signed and its Ed25519 signature was successfully verified. It must not be described as unsigned, awaiting signature, or signature-unverified.**
+
+Evidence supplied from the owner's iSH terminal:
+
+- Evidence reference: `device-scar-001` (event timestamp `2026-12-11T14:03:00Z`).
+- Signature: SSHSIG / Ed25519, namespace `scar`; detached signature file `event.json.sig`.
+- Verification: `ssh-keygen -Y verify` returned `Good "scar" signature for Derek` with key fingerprint `SHA256:SJnfIL40HIANkOq52twnHOpAkPMvfVTppFPN8hfDRq0` — **PASS**.
+- Event-byte digest: SHA-256 `5f871b11155e1c0f3240766b58960213644a63e1cdd99490f0ab5a86c5af8f25`; `sha256sum -c` returned `event.json: OK` — **PASS**.
+- Bundle integrity: `bundle.sha256` verification returned OK for `event.json`, `event.json.sig`, `allowed_signers`, and `verification.txt` — **PASS**.
+
+These results establish the signature and the listed SHA-256 file-integrity checks for the supplied device evidence. They do **not** establish other properties:
+
+| Property | Evidence status |
+|---|---|
+| Device event Ed25519 signature | **SIGNED / VERIFIED — PASS** |
+| Event and bundle SHA-256 integrity checks | **PASS** |
+| Provider token/billing measurement | **PENDING_MEASUREMENT** (event payload) |
+| Persistent SCAR ledger append/read-back | **NOT_ESTABLISHED** |
+| BLAKE3 event hash / chain finalization | **NOT_ESTABLISHED** |
+| Merkle inclusion proof | **NOT_ESTABLISHED** |
+| ML-DSA-87 signature on this SCAR event | **NOT_ESTABLISHED** |
+| ML-DSA-87 + Ed25519 dual-signature on this SCAR event | **NOT_ESTABLISHED** |
+
+Do not transfer the Ed25519 PASS to ledger persistence, BLAKE3, Merkle, ML-DSA-87, or ULPA accounting. Conversely, do not downgrade this verified Ed25519 signature to `UNSIGNED` because those separate controls remain open. GateOne task-authorization ML-DSA-87 evidence is a distinct artifact and is not proof of ML-DSA-87 signing of this SCAR event.
+
+Provenance note: this status records the owner's supplied terminal transcript; it is not a claim that this repository independently re-ran verification or that the event has been appended to a repository ledger. Preserve the original event bytes and signature unchanged.
