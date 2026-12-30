@@ -1,0 +1,13 @@
+[package]
+name = "penguin49-ledger"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+blake3 = "1.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+fs2 = "0.4"
+
+[dev-dependencies]
+tempfile = "3"

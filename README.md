@@ -31,7 +31,7 @@ The validator's source, workflows, documentation, and evidence must be assessed 
 
 ## Evidence and assurance boundary
 
-The inspected SCAR verifier uses canonical JSON and SHA-256 record hashes with predecessor links. Its source explicitly limits the verifier's claims: it does not itself establish ML-DSA/PQC signature validity, hardware attestation, remote-feed authenticity, or immutable storage. Those require separately configured trust anchors, verifier backends, and independent evidence.
+The inspected SCAR verifier predates the accepted BLAKE3 application-chain policy and is not conformant with the current Sovereignty hash boundary. Do not use that legacy verifier for new application-ledger writes or claim BLAKE3 runtime conformance until the implementation has been migrated and independently tested. New application SCAR chains must use the versioned BLAKE3 profile. The verifier also does not itself establish ML-DSA/PQC signature validity, hardware attestation, remote-feed authenticity, or immutable storage. Those require separately configured trust anchors, verifier backends, and independent evidence.
 
 No ISO, IEC, NIST, IEEE, CSA STAR, FedRAMP, DoD, UN, or other certification is claimed by this README. Compliance status must be supported by the relevant authority's assessment and primary evidence.
 
@@ -145,6 +145,8 @@ Contributions, audits, and corrections are not only welcome — they’re requir
 
 A December 2026 iSH recovery session recorded a device-side Ed25519 evidence chain. The captured terminal evidence includes successful OpenSSH verification of the `scar-event.json` signature for signer `Derek` under namespace `scar`, plus a tamper test that rejected a modified event. The event and attribution receipt signatures were reported verified in the recovery session. The owner reports that final-seal signature verification was also executed earlier in shell history; the supplied final-seal excerpt captures the SHA3-512 digests and final status output, but not the verifier's `Good "scar" signature` line itself.
 
+The following SHA3-512 values are preserved exactly as historical digests of the named final-seal artifacts. They are artifact digests—not SCAR/application-chain hashes, not SHA-256 workflow-file digests, and not replacements for the BLAKE3 application-chain profile. Do not rewrite or relabel them during BLAKE3 chain migration.
+
 Final-seal manifest SHA3-512:
 
 ```text
@@ -169,6 +171,20 @@ This is not device-wide iOS control, hostile same-UID process isolation, provide
 
 The four access domains are scope labels, not authority grants. Regulatory profiles constrain policy and never confer authority. Existing Sovereignty-AI-Gate, Sovereignty One Core, Risk Engine, SCAR, and human-owner boundaries remain authoritative. See the SEA-DE contract for exact limitations and test scope.
 
+
+## PENGUIN-49 package — 2026-12-28
+
+The PENGUIN-49 v1.0.0 implementation is maintained as application code rather than inside `docs/`:
+
+- Python package: `penguin49/`; install with `python -m pip install -e .`.
+- Python tests: `tests/test_penguin49.py`.
+- Rust crate: `rust/penguin49-ledger/`.
+- User-facing package instructions: [PENGUIN-49 documentation](docs/README.md).
+
+The package-placement correction moved the Python sources, tests, and Rust crate into their respective source locations, removed all six tracked `docs/*.cpython-313.pyc` artifacts, and added repository ignore rules for Python bytecode and local build artifacts. The historical source-drop commit remains in Git history.
+
+**Verification status for commit `7d8c498303ccd7d31d3e21dae7806fee5868b8be`:** repository tree update confirmed on `main`; automated tests and runtime execution are pending the resulting GitHub Actions runs. This README does not claim a Python or Rust runtime PASS.
+
 ## Parallel-12 integration
 
 The [local integration contract](integration/sovereignty-pipes/README.md) mirrors the canonical [Genesis company-pipes manifest](https://github.com/AppelJr/Genesis/blob/main/integration/sovereignty-pipes/company-pipes.json). This repository participates as one node in a shared twelve-member dependency graph—not as one dedicated execution pipeline per repository or part of a fixed sixty-pipeline model. Only task-required participants are invoked.
@@ -176,7 +192,6 @@ The [local integration contract](integration/sovereignty-pipes/README.md) mirror
 **Local role and current status:** ISO-UNC-AI supplies PENGUIN-49 session-integrity interviewing and evidence recording. PENGUIN-49 is not a truth detector, lie detector, calibration model, or authorization engine.
 
 The registry is a contract, not runtime proof. Production activation remains fail-closed until task-bound authorization, credential isolation, egress policy, runtime tests, and recoverable SCAR evidence are verified.
-
 
 ## SCAR device-signature evidence — 2026-12-29
 

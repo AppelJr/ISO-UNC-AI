@@ -16,8 +16,11 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "pylint>=3.0"]
 
+[project.scripts]
+penguin49 = "penguin49.cli:main"
+
 [tool.setuptools.packages.find]
-include = ["agip_core*"]
+include = ["agip_core*", "penguin49*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

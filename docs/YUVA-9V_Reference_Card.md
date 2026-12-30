@@ -130,10 +130,10 @@ WITNESS: _________________________ DATE: _________
 ## QR CODE (Optional)
 
 **Generate QR code linking to:**
-- Full specification: https://github.com/yuva9v/spec
-- Training videos: https://training.yuva9v.org
-- Incident reporting: https://report.yuva9v.org
-- UN-AIOEA registry: https://registry.un-aioea.org/yuva9v
+- Full specification:
+- Training 
+- UN-AIOEA registry: 
+https://github.com/AppelJr/ISO-UNC-AI/blob/main/docs/YUVA-9V_Reference_Card.md
 
 **Placement:** Bottom corner of Side B
 
