@@ -168,3 +168,11 @@ The initial SEA-DE Rust foundation is in [sea-de/](sea-de/), with the device con
 This is not device-wide iOS control, hostile same-UID process isolation, provider shutdown, or a global kill switch. The executable accepts only the `personal_owner` access domain. Organization/protected-infrastructure authority, Keycloak integration, recovery/unquarantine, TPM/Secure Enclave attestation, and global shutdown are not implemented. Local authorization is explicitly recorded as unverified operator assertion. Unknown memory/network/file-change observations are recorded as null, not falsely asserted as false. SCAR uses append, writer exclusion, file and directory `sync_all`; this is not WORM or rollback-proof storage.
 
 The four access domains are scope labels, not authority grants. Regulatory profiles constrain policy and never confer authority. Existing Sovereignty-AI-Gate, Sovereignty One Core, Risk Engine, SCAR, and human-owner boundaries remain authoritative. See the SEA-DE contract for exact limitations and test scope.
+
+## Parallel-12 integration
+
+The [local integration contract](integration/sovereignty-pipes/README.md) mirrors the canonical [Genesis company-pipes manifest](https://github.com/AppelJr/Genesis/blob/main/integration/sovereignty-pipes/company-pipes.json). This repository participates as one node in a shared twelve-member dependency graph—not as one dedicated execution pipeline per repository or part of a fixed sixty-pipeline model. Only task-required participants are invoked.
+
+**Local role and current status:** ISO-UNC-AI supplies PENGUIN-49 session-integrity interviewing and evidence recording. PENGUIN-49 is not a truth detector, lie detector, calibration model, or authorization engine.
+
+The registry is a contract, not runtime proof. Production activation remains fail-closed until task-bound authorization, credential isolation, egress policy, runtime tests, and recoverable SCAR evidence are verified.
